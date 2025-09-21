@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task</title>
+</head>
+<body>
+
+   <h2>JSON Dəyişdirmə</h2>
+  <p id="orijinal"></p>
+  <p id="yeni"></p>
+
+  <h2>Zarafat Generatoru</h2>
+  <button onclick="zarafatGetir()">Zarafat et</button>
+  <p id="joke">Burada zarafat görünəcək...</p>
+
+  <script>
+    let data = '{"id":371,"type":"general","joke":"Why does a chicken coop only have two doors? Because if it had four doors it would be a chicken sedan."}';
+
+    let obj = JSON.parse(data);
+
+    obj.id = 157;
+
+    let yeniData = JSON.stringify(obj);
+
+    document.getElementById("orijinal").innerText = "Orijinal: " + data;
+    document.getElementById("yeni").innerText = "Dəyişmiş: " + yeniData;
+
+    function zarafatGetir() {
+      fetch("https://api.chucknorris.io/jokes/random")
+        .then(response => response.json())
+        .then(data => {
+          console.log(data); 
+          document.getElementById("joke").innerText = data.value;
+        });
+    }
+  </script>
+
+</body>
+</html>
